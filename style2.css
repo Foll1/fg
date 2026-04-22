@@ -1,0 +1,21 @@
+.img{
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.img img{
+    width: 100%;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+body{
+    background-color: pink;
+}
+
+h1{
+    text-align: center;
+    font-family: itim;
+}

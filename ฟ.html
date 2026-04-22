@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Pink Next Button</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-light: #ffd6e7;
+      --pink-mid: #ffadd2;
+      --pink-main: #ff85c0;
+      --pink-hot: #f759ab;
+      --pink-dark: #c41d7f;
+      --cream: #fff0f6;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fff0f6 0%, #ffe4f0 50%, #ffd6e7 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Floating hearts background */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0.15;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Page container */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    /* Page display */
+    .page-card {
+      background: white;
+      border-radius: 32px;
+      padding: 48px 64px;
+      box-shadow: 0 8px 48px rgba(255, 133, 192, 0.25), 0 2px 12px rgba(255, 133, 192, 0.15);
+      text-align: center;
+      min-width: 320px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .page-card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, var(--pink-mid), var(--pink-hot), var(--pink-mid));
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    .page-number {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-hot));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .page-label {
+      font-size: 1rem;
+      color: #ffadd2;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .page-deco {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.2;
+    }
+    .page-deco:nth-child(1) { top: 12px; left: 16px; }
+    .page-deco:nth-child(2) { top: 12px; right: 16px; }
+    .page-deco:nth-child(3) { bottom: 12px; left: 16px; }
+    .page-deco:nth-child(4) { bottom: 12px; right: 16px; }
+
+    /* Slide-in animation */
+    .page-card.slide-in-right {
+      animation: slideInRight 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .page-card.slide-in-left {
+      animation: slideInLeft 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .page-card.slide-out-left {
+      animation: slideOutLeft 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    }
+    .page-card.slide-out-right {
+      animation: slideOutRight 0.35s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(120px) scale(0.85); opacity: 0; }
+      to { transform: translateX(0) scale(1); opacity: 1; }
+    }
+    @keyframes slideInLeft {
+      from { transform: translateX(-120px) scale(0.85); opacity: 0; }
+      to { transform: translateX(0) scale(1); opacity: 1; }
+    }
+    @keyframes slideOutLeft {
+      from { transform: translateX(0) scale(1); opacity: 1; }
+      to { transform: translateX(-100px) scale(0.85); opacity: 0; }
+    }
+    @keyframes slideOutRight {
+      from { transform: translateX(0) scale(1); opacity: 1; }
+      to { transform: translateX(100px) scale(0.85); opacity: 0; }
+    }
+
+    /* Dots indicator */
+    .dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink-light);
+      border: 2px solid var(--pink-mid);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 28px;
+      border-radius: 5px;
+      background: var(--pink-hot);
+      border-color: var(--pink-hot);
+    }
+
+    /* Button group */
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Previous button */
+    .btn-prev {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2.5px solid var(--pink-mid);
+      background: white;
+      color: var(--pink-hot);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 3px 12px rgba(255, 133, 192, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-prev:hover {
+      transform: scale(1.12);
+      border-color: var(--pink-hot);
+      box-shadow: 0 6px 20px rgba(247, 89, 171, 0.3);
+    }
+
+    .btn-prev:active {
+      transform: scale(0.92);
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Main NEXT button — the star of the show */
+    .btn-next {
+      position: relative;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #ff85c0 0%, #f759ab 50%, #eb2f96 100%);
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow:
+        0 6px 24px rgba(247, 89, 171, 0.5),
+        0 2px 8px rgba(247, 89, 171, 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    .btn-next-inner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-next-icon {
+      font-size: 1.2rem;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-block;
+    }
+
+    .btn-next-text {
+      transition: letter-spacing 0.3s ease;
+    }
+
+    /* Shimmer layer */
+    .btn-next::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-15deg);
+      transition: left 0.6s ease;
+      z-index: 1;
+    }
+
+    /* Glow pulse */
+    .btn-next::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 53px;
+      background: linear-gradient(135deg, #ff85c0, #f759ab, #ff85c0);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      animation: none;
+    }
+
+    .btn-next:hover::before {
+      left: 130%;
+    }
+
+    .btn-next:hover::after {
+      opacity: 1;
+      animation: glowPulse 1.5s ease-in-out infinite;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow:
+        0 12px 36px rgba(247, 89, 171, 0.6),
+        0 4px 16px rgba(247, 89, 171, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .btn-next:hover .btn-next-icon {
+      transform: translateX(5px) scale(1.2);
+    }
+
+    .btn-next:hover .btn-next-text {
+      letter-spacing: 1px;
+    }
+
+    .btn-next:active {
+      transform: translateY(0) scale(0.96);
+      box-shadow: 0 4px 16px rgba(247, 89, 171, 0.4);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: 0 4px 16px rgba(247, 89, 171, 0.2);
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* Click burst hearts */
+    .burst-heart {
+      position: fixed;
+      font-size: 1.4rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: burstHeart 0.7s ease-out forwards;
+    }
+
+    @keyframes burstHeart {
+      0% { transform: translate(0, 0) scale(0) rotate(0deg); opacity: 1; }
+      60% { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--r)); opacity: 0; }
+    }
+
+    /* Page turn flash */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255, 133, 192, 0.4), transparent 70%);
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .flash-overlay.flash {
+      animation: flashAnim 0.45s ease-out forwards;
+    }
+
+    @keyframes flashAnim {
+      0% { opacity: 0; }
+      25% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Stars burst */
+    .star-burst {
+      position: fixed;
+      font-size: 1rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: starBurst 0.8s ease-out forwards;
+    }
+
+    @keyframes starBurst {
+      0% { transform: translate(0,0) scale(0); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.5); opacity: 0; }
+    }
+
+    /* Ribbon label */
+    .ribbon {
+      position: absolute;
+      top: -1px;
+      right: 20px;
+      background: linear-gradient(135deg, #ffd6e7, #ffadd2);
+      color: #c41d7f;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 12px 6px;
+      border-radius: 0 0 10px 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Cute caption */
+    .caption {
+      font-size: 0.85rem;
+      color: #ffadd2;
+      font-weight: 600;
+      text-align: center;
+      margin-top: -20px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts bg -->
+  <div class="hearts-bg" id="heartsContainer"></div>
+
+  <!-- Flash overlay -->
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Page card -->
+    <div class="page-card" id="pageCard">
+      <span class="page-deco">🌸</span>
+      <span class="page-deco">✨</span>
+      <span class="page-deco">💕</span>
+      <span class="page-deco">🌷</span>
+      <div class="ribbon" id="ribbon">Page 1 of 5</div>
+      <div class="page-number" id="pageNumber">1</div>
+      <div class="page-label">หน้าที่</div>
+    </div>
+
+    <!-- Dots -->
+    <div class="dots" id="dotsContainer"></div>
+
+    <!-- Buttons -->
+    <div class="btn-group">
+      <button class="btn-prev" id="prevBtn" onclick="goPage(-1)" disabled>‹</button>
+
+      <button class="btn-next" id="nextBtn" onclick="goPage(1)">
+        <span class="btn-next-inner">
+          <span class="btn-next-text">หน้าต่อไป</span>
+          <span class="btn-next-icon">🌸</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="caption" id="caption">กดเพื่อไปหน้าต่อไป ♡</div>
+
+  </div>
+
+  <script>
+    const TOTAL = 5;
+    let current = 1;
+    let animating = false;
+
+    const captions = [
+      'กดเพื่อไปหน้าต่อไป ♡',
+      'ไปต่อกันเลย~ 🌷',
+      'แค่อีกนิดนึงนะ ✨',
+      'เกือบถึงแล้ว! 💕',
+      'นี่คือหน้าสุดท้ายแล้ว 🥺'
+    ];
+
+    const icons = ['🌸', '💖', '🦋', '🌷', '✨'];
+
+    // Build dots
+    function buildDots() {
+      const c = document.getElementById('dotsContainer');
+      c.innerHTML = '';
+      for (let i = 1; i <= TOTAL; i++) {
+        const d = document.createElement('div');
+        d.className = 'dot' + (i === current ? ' active' : '');
+        d.onclick = () => { if (!animating) jumpPage(i); };
+        c.appendChild(d);
+      }
+    }
+
+    function updateUI() {
+      document.getElementById('pageNumber').textContent = current;
+      document.getElementById('ribbon').textContent = `Page ${current} of ${TOTAL}`;
+      document.getElementById('caption').textContent = captions[current - 1];
+      document.getElementById('prevBtn').disabled = current <= 1;
+      document.getElementById('nextBtn').disabled = current >= TOTAL;
+
+      // Update next button icon
+      const icon = document.querySelector('.btn-next-icon');
+      icon.textContent = current < TOTAL ? icons[current - 1] : '🎉';
+      
+      const text = document.querySelector('.btn-next-text');
+      text.textContent = current < TOTAL ? 'หน้าต่อไป' : 'จบแล้ว~';
+
+      buildDots();
+    }
+
+    function jumpPage(target) {
+      const dir = target > current ? 1 : -1;
+      current = target;
+      triggerTransition(dir === 1 ? 'next' : 'prev');
+    }
+
+    function goPage(dir) {
+      if (animating) return;
+      if (dir === 1 && current >= TOTAL) return;
+      if (dir === -1 && current <= 1) return;
+
+      current += dir;
+      triggerTransition(dir === 1 ? 'next' : 'prev');
+    }
+
+    function triggerTransition(dir) {
+      animating = true;
+      const card = document.getElementById('pageCard');
+
+      // Flash
+      const flash = document.getElementById('flashOverlay');
+      flash.classList.remove('flash');
+      void flash.offsetWidth;
+      flash.classList.add('flash');
+
+      // Burst hearts from button
+      const btn = document.getElementById(dir === 'next' ? 'nextBtn' : 'prevBtn');
+      const rect = btn.getBoundingClientRect();
+      burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+      // Slide out
+      card.className = 'page-card ' + (dir === 'next' ? 'slide-out-left' : 'slide-out-right');
+
+      setTimeout(() => {
+        updateUI();
+        card.className = 'page-card ' + (dir === 'next' ? 'slide-in-right' : 'slide-in-left');
+
+        setTimeout(() => {
+          card.className = 'page-card';
+          animating = false;
+        }, 500);
+      }, 280);
+    }
+
+    function burstHearts(x, y) {
+      const emojis = ['💕', '🌸', '✨', '💖', '🌷', '⭐'];
+      for (let i = 0; i < 10; i++) {
+        const angle = (360 / 10) * i + Math.random() * 20;
+        const dist = 50 + Math.random() * 70;
+        const rad = (angle * Math.PI) / 180;
+        const tx = Math.cos(rad) * dist;
+        const ty = Math.sin(rad) * dist - 20;
+        const el = document.createElement('div');
+        el.className = 'burst-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--tx', tx + 'px');
+        el.style.setProperty('--ty', ty + 'px');
+        el.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+        el.style.animationDelay = Math.random() * 0.1 + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 800);
+      }
+    }
+
+    // Build floating hearts bg
+    function buildBg() {
+      const c = document.getElementById('heartsContainer');
+      const emojis = ['♡', '🌸', '✿', '⋆', '˚'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart-float';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.animationDuration = (8 + Math.random() * 12) + 's';
+        el.style.animationDelay = (-Math.random() * 20) + 's';
+        el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+        c.appendChild(el);
+      }
+    }
+
+    buildBg();
+    updateUI();
+  </script>
+</body>
+</html>
